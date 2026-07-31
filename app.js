@@ -111,16 +111,13 @@
   }
 
   function updateScrollTarget() {
+    const scrollContainer = document.getElementById('scroll-container');
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    const docHeight = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight,
-      document.body.offsetHeight,
-      document.documentElement.offsetHeight
-    );
-    const maxScroll = Math.max(1, docHeight - window.innerHeight);
+    const maxAnimationScroll = scrollContainer 
+      ? Math.max(1, scrollContainer.offsetHeight - window.innerHeight)
+      : Math.max(1, (document.documentElement.scrollHeight || document.body.scrollHeight || 0) - window.innerHeight);
 
-    const scrollFraction = Math.max(0, Math.min(1, scrollTop / maxScroll));
+    const scrollFraction = Math.max(0, Math.min(1, scrollTop / maxAnimationScroll));
     targetFrame = scrollFraction * (TOTAL_FRAMES - 1);
 
     // Dynamic load prioritization for frames near user scroll position

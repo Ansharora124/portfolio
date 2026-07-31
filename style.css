@@ -3,6 +3,7 @@
   --bg-color: #000000;
   --text-main: #ffffff;
   --text-dim: #999999;
+  --text-darker: #666666;
   --accent: #ffffff;
   --glass-bg: rgba(20, 20, 25, 0.4);
   --border: rgba(255, 255, 255, 0.12);
@@ -60,7 +61,7 @@ body {
   z-index: 1;
 }
 
-/* --- MAIN SCROLL CONTAINER --- */
+/* --- MAIN SCROLL CONTAINER FOR ANIMATION --- */
 #scroll-container {
   position: relative;
   z-index: 2;
@@ -113,32 +114,66 @@ nav {
   opacity: 0.6;
 }
 
+.nav-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  border: 2px solid #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  display: inline-block;
+}
+
+.nav-btn:hover {
+  opacity: 1 !important;
+  transform: scale(1.05);
+  background-color: #ffffff;
+  color: #000000 !important;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+  border-color: #ffffff;
+}
+
 .cta-pill {
   background-color: var(--accent);
   color: #000;
-  padding: 12px 30px;
+  padding: 12px 28px;
   border-radius: 50px;
   font-weight: 600;
-  display: flex;
+  font-size: 15px;
+  display: inline-flex;
   align-items: center;
   gap: 12px;
-  transition: transform 0.3s ease;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
 }
 
 .cta-pill:hover {
   transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
 }
 
 .arrow-icon {
   background: #000;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.cta-pill:hover .arrow-icon {
+  transform: translateX(3px);
 }
 
 .hero-body {
@@ -291,19 +326,27 @@ nav {
 }
 
 .btn-card {
-  background: #fff;
-  color: #000;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
   text-decoration: none;
   text-align: center;
-  padding: 18px;
+  padding: 16px 24px;
   border-radius: 100px;
   font-weight: 700;
   font-size: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: var(--transition);
+  margin-top: auto;
+  display: block;
 }
 
 .btn-card:hover {
-  background: #e0e0e0;
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
   letter-spacing: 0.5px;
 }
 
@@ -326,4 +369,190 @@ nav {
 @media (max-width: 600px) {
   .hero-left h1 { font-size: 60px; letter-spacing: -2px; }
   .hero-footer { grid-template-columns: 1fr; }
+}
+
+/* --- BLACK SPACE PORTION BELOW ANIMATION --- */
+.black-space-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #000000;
+  padding: 80px 0;
+}
+
+.black-content-wrapper {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+/* --- ABOUT ME SECTION --- */
+.about-section {
+  padding: 60px 0;
+}
+
+.about-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 120px;
+}
+
+.about-content {
+  flex: 1.2;
+}
+
+.section-tag {
+  color: var(--text-darker);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-content h2 {
+  font-size: clamp(40px, 5vw, 64px);
+  margin: 25px 0;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  font-weight: 700;
+}
+
+.about-content p {
+  color: var(--text-dim);
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Glossy Skills Tags */
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.skills-tags span {
+  position: relative;
+  background: linear-gradient(180deg, #262626 0%, #111111 100%);
+  border: 1px solid #333;
+  border-top: 1px solid #666;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.skills-tags span:hover {
+  transform: translateY(-3px);
+  border-color: #888;
+}
+
+.skills-tags span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: 50px 50px 0 0;
+  pointer-events: none;
+}
+
+/* Profile Card */
+.profile-card {
+  flex: 1;
+  position: relative;
+  background: #0a0a0a;
+  border: 1px solid #222222;
+  border-radius: 40px;
+  padding: 70px 40px;
+  text-align: center;
+  max-width: 450px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+.avatar-box {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 255, 255, 0.15);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.avatar-box:hover {
+  transform: scale(1.05);
+  border-color: #ffffff;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.profile-card h3 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.role {
+  color: #888;
+  font-size: 18px;
+  display: block;
+}
+
+.location {
+  color: #555;
+  font-size: 14px;
+  display: block;
+  margin-top: 12px;
+}
+
+.badge {
+  position: absolute;
+  background: #111;
+  border: 1px solid #333;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.badge-top {
+  top: -20px;
+  left: -20px;
+}
+
+.badge-bottom {
+  bottom: -20px;
+  right: -20px;
+}
+
+@media (max-width: 1200px) {
+  .black-content-wrapper { padding: 0 40px; }
+  .about-container { gap: 60px; }
+}
+
+@media (max-width: 900px) {
+  .about-container { flex-direction: column; text-align: center; gap: 60px; }
+  .skills-tags { justify-content: center; }
+  .profile-card { margin: 0 auto; width: 100%; }
 }
