@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANSH ARORA | Fullstack Developer Portfolio</title>
+  
+  <!-- DM Sans Font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- FIXED BACKGROUND SCROLL ANIMATION CANVAS -->
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- MAIN SCROLL CONTAINER CONTAINING ALL SECTIONS -->
+  <div id="scroll-container">
+    <div class="scroll-content">
+      
+      <!-- HERO SECTION -->
+      <section class="hero" id="home">
+        <nav>
+          <div class="logo">ANSH ARORA</div>
+          <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#" class="cta-pill">
+              Get in touch 
+              <span class="arrow-icon">→</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="hero-body">
+          <div class="hero-left">
+            <span class="greeting">Hey, I'm a</span>
+            <h1>Fullstack<br>Developer</h1>
+          </div>
+          <div class="hero-right">
+            <h2>Great code should feel effortless.</h2>
+            <p>From intuitive user interfaces to robust backend systems, I engineer scalable web applications that connect and perform seamlessly.</p>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="footer-item">
+            <span class="num">#01</span>
+            <span class="label">Frontend Development</span>
+          </div>
+          <div class="footer-item">
+            <span class="num">#02</span>
+            <span class="label">Backend & API Systems</span>
+          </div>
+          <div class="footer-item">
+            <span class="num">#03</span>
+            <span class="label">Database Architecture</span>
+          </div>
+          <div class="footer-item">
+            <span class="num">#04</span>
+            <span class="label">Fullstack System Design</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED WORK (PROJECTS) SECTION -->
+      <section id="projects" class="projects">
+        <div class="section-header">
+          <h2>Selected Work</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card">
+            <h3>EcoTracker</h3>
+            <p>A fullstack sustainability dashboard for tracking carbon footprints with high-precision real-time data visualization.</p>
+            <ul class="feature-list">
+              <li><div class="check-circle">✓</div> Real-time REST & WebSocket API</li>
+              <li><div class="check-circle">✓</div> User behavior analytics engine</li>
+              <li><div class="check-circle">✓</div> Cross-platform cloud sync</li>
+            </ul>
+            <a href="#" class="btn-card">View Case Study</a>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <h3>NovaPay</h3>
+            <p>Next-gen fintech platform designed for secure digital asset transfers and microservices-backed financial logic.</p>
+            <ul class="feature-list">
+              <li><div class="check-circle">✓</div> Blockchain smart contract integration</li>
+              <li><div class="check-circle">✓</div> Encrypted biometric authentication</li>
+              <li><div class="check-circle">✓</div> Instant P2P transaction pipeline</li>
+            </ul>
+            <a href="#" class="btn-card">View Case Study</a>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card">
+            <h3>Aura AI</h3>
+            <p>A fullstack productivity ecosystem utilizing large language models and distributed background worker queues.</p>
+            <ul class="feature-list">
+              <li><div class="check-circle">✓</div> Smart async task scheduler</li>
+              <li><div class="check-circle">✓</div> Voice-to-action AI pipeline</li>
+              <li><div class="check-circle">✓</div> Low-latency state management</li>
+            </ul>
+            <a href="#" class="btn-card">View Case Study</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
