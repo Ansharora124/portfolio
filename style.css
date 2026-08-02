@@ -841,7 +841,7 @@ nav {
 }
 
 #second-scroll-container {
-  height: 400vh;
+  height: 380vh;
   width: 100%;
   position: relative;
   z-index: 1;
@@ -945,245 +945,247 @@ nav {
   }
 }
 
-/* --- CONTACT SECTION (INSIDE SCROLL OVERLAY) --- */
+/* --- CONTACT SECTION (ULTRA PREMIUM GLASSMORPHISM) --- */
 .contact-section {
   position: relative;
   z-index: 30;
   background-color: transparent;
-  color: #f4f4f5;
-  margin-top: 250px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 0 100px 0;
+  width: 100%;
+  max-width: 1600px;
+  margin: 220px auto 0 auto;
+  padding: 40px 0 120px 0;
 }
 
-.contact-container {
-  max-width: 1300px;
-  width: 100%;
+.contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 120px;
+  gap: 160px;
   align-items: center;
+  width: 100%;
 }
 
 .contact-left {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.contact-title-reduced,
+.contact-section .hero-left h1 {
+  font-size: clamp(42px, 6.3vw, 98px) !important;
+  line-height: 0.88;
+  font-weight: 700;
+  letter-spacing: -2.8px;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+  margin-bottom: 15px;
 }
 
-.eyebrow-line {
-  width: 32px;
-  height: 1px;
-  background-color: #52525b;
-}
-
-.eyebrow-text {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  color: #a1a1aa;
-  font-weight: 600;
-}
-
-.contact-title {
-  font-size: clamp(36px, 4.5vw, 56px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -1.5px;
-  color: #ffffff;
-}
-
-.text-highlight {
-  color: #e4e4e7;
+.headline-dim {
+  color: #999999;
+  font-weight: 500;
 }
 
 .contact-subtext {
-  color: #a1a1aa;
+  color: black;
   font-size: 1.1rem;
-  line-height: 1.6;
-  max-width: 480px;
+  line-height: 1.65;
+  max-width: 500px;
 }
 
-.email-copy-wrapper {
+.email-pill-wrapper {
   padding-top: 8px;
 }
 
-.email-copy-btn {
+.glass-email-pill {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  border-radius: 14px;
-  background-color: rgba(24, 24, 27, 0.8);
-  border: 1px solid #27272a;
-  color: #e4e4e7;
-  font-size: 0.95rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.email-copy-btn:hover {
-  background-color: #18181b;
-  border-color: #3f3f46;
+  gap: 14px;
+  padding: 14px 24px;
+  border-radius: 20px;
+  background: rgba(18, 18, 24, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
-.email-copy-btn svg {
-  width: 18px;
-  height: 18px;
+.glass-email-pill:hover {
+  background: rgba(30, 30, 42, 0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.email-icon {
+  width: 20px;
+  height: 20px;
   color: #a1a1aa;
 }
 
-.copy-status {
-  margin-left: 8px;
-  padding-left: 12px;
-  border-left: 1px solid #27272a;
-  font-size: 0.8rem;
-  color: #a1a1aa;
+.copy-badge {
   display: flex;
   align-items: center;
   gap: 6px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  transition: color 0.3s ease;
 }
 
-.copy-status.copied {
+.copy-badge.copied {
   color: #34d399;
 }
 
-.copy-status.copied svg {
-  color: #34d399;
-}
-
-.social-links {
+.social-links-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-top: 8px;
+  gap: 14px;
+  padding-top: 10px;
 }
 
-.social-btn {
-  padding: 14px;
-  border-radius: 16px;
-  background-color: rgba(24, 24, 27, 0.9);
-  border: 1px solid #27272a;
+.social-card-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: rgba(18, 18, 24, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: #a1a1aa;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
-.social-btn:hover {
+.social-card-btn:hover {
   color: #ffffff;
-  background-color: #27272a;
-  border-color: #3f3f46;
+  background: rgba(35, 35, 48, 0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 255, 255, 0.1);
 }
 
-.social-btn svg {
+.social-icon {
   width: 20px;
   height: 20px;
 }
 
-/* Contact Card & Form */
+/* Glass Form Card */
 .contact-right {
   width: 100%;
 }
 
-.contact-card {
-  background-color: rgba(9, 9, 11, 0.85);
-  border: 1px solid rgba(39, 39, 42, 0.8);
-  padding: 40px;
-  border-radius: 28px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.glass-form-card {
+  background: rgba(12, 12, 18, 0.85);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 36px;
+  padding: 48px 42px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95);
+  transition: border-color 0.4s ease, transform 0.4s ease;
 }
 
-.contact-form {
+.glass-form-card:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.glass-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
-.form-group {
+.form-group-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 20px;
 }
 
-.form-group label {
+.form-group-item label {
   font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
   color: #a1a1aa;
-  font-weight: 600;
 }
 
-.form-group input,
-.form-group textarea {
+.glass-input,
+.glass-textarea {
   width: 100%;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background-color: rgba(24, 24, 27, 0.7);
-  border: 1px solid #27272a;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(22, 22, 30, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-family: inherit;
   transition: all 0.3s ease;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #71717a;
+.glass-input::placeholder,
+.glass-textarea::placeholder {
+  color: #666666;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+.glass-input:focus,
+.glass-textarea:focus {
   outline: none;
-  border-color: #71717a;
-  background-color: #18181b;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(30, 30, 42, 0.95);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.12);
 }
 
-.submit-btn {
+.glass-submit-btn {
   width: 100%;
-  padding: 16px 24px;
+  padding: 18px 28px;
   border-radius: 50px;
-  background-color: #ffffff;
+  background: #ffffff;
   color: #000000;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  border: none;
+  font-family: inherit;
+  border: 2px solid #ffffff;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
-  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 8px;
 }
 
-.submit-btn:hover {
-  background-color: #e4e4e7;
-  transform: translateY(-2px);
+.glass-submit-btn:hover {
+  background: #ffffff;
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 15px 40px rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.5px;
 }
 
-.submit-btn svg {
-  width: 16px;
-  height: 16px;
+.send-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+.glass-submit-btn:hover .send-arrow {
+  transform: translateX(4px);
 }
 
 /* Success Screen */
 .contact-success {
-  padding: 40px 0;
+  padding: 30px 0;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -1192,15 +1194,15 @@ nav {
 }
 
 .contact-success.hidden {
-  display: none;
+  display: none !important;
 }
 
 .success-icon {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background-color: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.3);
   color: #34d399;
   display: flex;
   align-items: center;
@@ -1213,44 +1215,44 @@ nav {
 }
 
 .contact-success h3 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: #ffffff;
 }
 
 .contact-success p {
   color: #a1a1aa;
-  font-size: 0.9rem;
-  max-width: 280px;
+  font-size: 0.95rem;
+  max-width: 300px;
 }
 
 .send-another-btn {
   margin-top: 12px;
-  padding: 10px 24px;
+  padding: 12px 28px;
   border-radius: 50px;
-  background-color: #18181b;
-  border: 1px solid #27272a;
-  color: #d4d4d8;
-  font-size: 0.75rem;
-  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 1px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .send-another-btn:hover {
-  background-color: #27272a;
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-@media (max-width: 992px) {
-  .contact-container {
-    grid-template-columns: 1fr;
-    gap: 50px;
+@media (max-width: 1100px) {
+  .contact-section {
+    padding: 40px 40px 140px 40px;
   }
 
-  .br-desktop {
-    display: none;
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
   }
 }
