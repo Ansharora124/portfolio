@@ -272,4 +272,65 @@
   resizeCanvases();
   updateScrollTarget();
   requestAnimationFrame(animate);
+
+  // === CONTACT FORM & COPY EMAIL HANDLERS ===
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyStatus = document.getElementById('copy-status');
+  const copyLabel = document.getElementById('copy-label');
+  const copyIcon = document.getElementById('copy-icon');
+  const emailVal = document.getElementById('email-value');
+
+  if (copyBtn && emailVal) {
+    copyBtn.addEventListener('click', () => {
+      const textToCopy = emailVal.textContent.trim();
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        if (copyStatus && copyLabel) {
+          copyStatus.classList.add('copied');
+          copyLabel.textContent = 'Copied!';
+          if (copyIcon) {
+            copyIcon.outerHTML = `<svg class="icon-copy" id="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+          }
+          setTimeout(() => {
+            copyStatus.classList.remove('copied');
+            copyLabel.textContent = 'Copy';
+            const curIcon = document.getElementById('copy-icon');
+            if (curIcon) {
+              curIcon.outerHTML = `<svg class="icon-copy" id="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+            }
+          }, 2000);
+        }
+      }).catch(err => {
+        console.error('Failed to copy email: ', err);
+      });
+    });
+  }
+
+  const contactForm = document.getElementById('contact-form');
+  const contactSuccess = document.getElementById('contact-success');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitText = document.getElementById('submit-text');
+  const sendAnotherBtn = document.getElementById('send-another-btn');
+
+  if (contactForm && contactSuccess) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitText) submitText.textContent = 'Sending...';
+      if (submitBtn) submitBtn.disabled = true;
+
+      setTimeout(() => {
+        contactForm.style.display = 'none';
+        contactSuccess.classList.remove('hidden');
+        if (submitText) submitText.textContent = 'Send Message';
+        if (submitBtn) submitBtn.disabled = false;
+      }, 1000);
+    });
+
+    if (sendAnotherBtn) {
+      sendAnotherBtn.addEventListener('click', () => {
+        contactForm.reset();
+        contactForm.style.display = 'flex';
+        contactSuccess.classList.add('hidden');
+      });
+    }
+  }
 })();
