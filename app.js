@@ -212,11 +212,11 @@
 
     // Animation 2 Calculation (triggered after black part)
     const secondWrapper = document.getElementById('second-animation-section');
-    const secondContainer = document.getElementById('second-scroll-container');
+    const lastpartContent = document.querySelector('.lastpart-scroll-content');
 
-    if (secondWrapper && secondContainer) {
+    if (secondWrapper && lastpartContent) {
       const secondStart = secondWrapper.offsetTop;
-      const secondDuration = Math.max(1, secondContainer.offsetHeight);
+      const secondDuration = Math.max(1, lastpartContent.offsetHeight - window.innerHeight);
 
       let scrollFraction2 = 0;
       if (scrollTop >= secondStart) {
@@ -305,17 +305,46 @@
   const sendAnotherBtn = document.getElementById('send-another-btn');
 
   if (contactForm && contactSuccess) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (submitText) submitText.textContent = 'Sending...';
       if (submitBtn) submitBtn.disabled = true;
 
-      setTimeout(() => {
-        contactForm.style.display = 'none';
-        contactSuccess.classList.remove('hidden');
+      const nameVal = document.getElementById('user-name')?.value.trim() || '';
+      const emailVal = document.getElementById('user-email')?.value.trim() || '';
+      const messageVal = document.getElementById('user-message')?.value.trim() || '';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) ? import.meta.env.VITE_WEB3FORMS_ACCESS_KEY : '0870ad2c-38ac-499a-b079-70a7f8a23796',
+            name: nameVal,
+            email: emailVal,
+            message: messageVal,
+            subject: `New Portfolio Message from ${nameVal}`
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          contactForm.style.display = 'none';
+          contactSuccess.classList.remove('hidden');
+        } else {
+          alert(result.message || 'Something went wrong while sending your message. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error submitting Web3Forms:', error);
+        alert('Unable to send message. Please check your internet connection.');
+      } finally {
         if (submitText) submitText.textContent = 'Send Message';
         if (submitBtn) submitBtn.disabled = false;
-      }, 1000);
+      }
     });
 
     if (sendAnotherBtn) {
