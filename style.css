@@ -1177,7 +1177,12 @@ nav {
   max-width: 500px;
 }
 
-.email-pill-wrapper {
+.email-pill-wrapper,
+.contact-pills-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
   padding-top: 8px;
 }
 
@@ -1236,8 +1241,8 @@ nav {
 }
 
 .social-card-btn {
-  width: 52px;
   height: 52px;
+  min-width: 52px;
   border-radius: 18px;
   background: rgba(18, 18, 24, 0.85);
   backdrop-filter: blur(20px);
@@ -1252,12 +1257,30 @@ nav {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
+.social-card-btn:not(.resume-btn) {
+  width: 52px;
+}
+
+.social-card-btn.resume-btn {
+  padding: 0 20px;
+  gap: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e4e4e7;
+}
+
 .social-card-btn:hover {
   color: #ffffff;
   background: rgba(35, 35, 48, 0.95);
   border-color: rgba(255, 255, 255, 0.4);
   transform: translateY(-4px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.social-card-btn.resume-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.15);
 }
 
 .social-icon {

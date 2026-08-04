@@ -273,11 +273,10 @@
   updateScrollTarget();
   requestAnimationFrame(animate);
 
-  // === CONTACT FORM & COPY EMAIL HANDLERS ===
+  // === CONTACT FORM & COPY HANDLERS ===
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');
   const copyLabel = document.getElementById('copy-label');
-  const copyIcon = document.getElementById('copy-icon');
   const emailVal = document.getElementById('email-value');
 
   if (copyBtn && emailVal) {
@@ -294,6 +293,29 @@
         }
       }).catch(err => {
         console.error('Failed to copy email: ', err);
+      });
+    });
+  }
+
+  const copyPhoneBtn = document.getElementById('copy-phone-btn');
+  const phoneStatus = document.getElementById('phone-status');
+  const phoneLabel = document.getElementById('phone-label');
+  const phoneVal = document.getElementById('phone-value');
+
+  if (copyPhoneBtn && phoneVal) {
+    copyPhoneBtn.addEventListener('click', () => {
+      const textToCopy = phoneVal.textContent.trim();
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        if (phoneStatus && phoneLabel) {
+          phoneStatus.classList.add('copied');
+          phoneLabel.textContent = 'Copied!';
+          setTimeout(() => {
+            phoneStatus.classList.remove('copied');
+            phoneLabel.textContent = 'Copy';
+          }, 2000);
+        }
+      }).catch(err => {
+        console.error('Failed to copy phone number: ', err);
       });
     });
   }
