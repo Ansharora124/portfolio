@@ -12,7 +12,7 @@
 
   function getFrameUrl1(index) {
     const frameNum = String(index + 1).padStart(3, '0');
-    return `./frames/ezgif-frame-${frameNum}.png`;
+    return `/frames/ezgif-frame-${frameNum}.png`;
   }
 
   function loadImage1(i) {
@@ -97,7 +97,7 @@
 
   function getFrameUrl2(index) {
     const frameNum = String(index + 1).padStart(3, '0');
-    return `./frames2/ezgif-frame-${frameNum}.png`;
+    return `/frames2/ezgif-frame-${frameNum}.png`;
   }
 
   function loadImage2(i) {
