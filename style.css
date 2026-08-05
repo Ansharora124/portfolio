@@ -798,16 +798,22 @@ nav {
   display: flex;
   justify-content: center;
   width: 100%;
-  max-width: 1500px;
-  margin: 150px auto 0 auto;
+  max-width: 1000px;
+  margin: 60px auto 0 auto;
 }
 
 .schooling-cards-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 550px;
+  gap: 48px;
   width: 100%;
   max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .schooling-cards-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .liquid-glass-card.school-card {
